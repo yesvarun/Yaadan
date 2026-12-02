@@ -582,7 +582,8 @@ document.addEventListener('visibilitychange',()=>{
 const LS_CID='yaadan_cid',LS_JOB='yaadan_job',LS_SSTEP='yaadan_sstep';
 const SCOPE='https://www.googleapis.com/auth/youtube';
 let token=null,tokenExp=0,tokenClient=null,afterToken=null,saving=false;
-const cid=()=>localStorage.getItem(LS_CID)||'';
+const DEFAULT_CID='987670002489-0kgaf7isqn9bgslgtsrjt8c7t4ep662d.apps.googleusercontent.com';
+const cid=()=>localStorage.getItem(LS_CID)||(location.hostname==='yesvarun.github.io'?DEFAULT_CID:'');
 const getJob=()=>{try{return JSON.parse(localStorage.getItem(LS_JOB))}catch(e){return null}};
 const setJob=j=>localStorage.setItem(LS_JOB,JSON.stringify(j));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
